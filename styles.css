@@ -946,6 +946,23 @@ body.modal-open {
   left: 16px;
   right: 16px;
   bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.viewer-progress-label {
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.viewer-progress-track {
   height: 4px;
   background: var(--border);
   border-radius: 999px;

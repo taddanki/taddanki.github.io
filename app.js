@@ -284,18 +284,27 @@
         viewer.setAttribute("poster", project.modelPoster);
       }
 
-      // Progress bar
+      // Progress indicator
       const progress = createEl("div", "viewer-progress");
+      const progressLabel = createEl("span", "viewer-progress-label mono", "Loading 3D model… 0%");
+      const track = createEl("div", "viewer-progress-track");
       const bar = createEl("div", "viewer-progress-bar");
-      progress.appendChild(bar);
+      track.appendChild(bar);
+      progress.appendChild(progressLabel);
+      progress.appendChild(track);
       viewer.appendChild(progress);
 
       viewer.addEventListener("progress", (event) => {
         const pct = Math.round((event.detail.totalProgress || 0) * 100);
         bar.style.width = `${pct}%`;
+        progressLabel.textContent = pct >= 100 ? "Preparing scene…" : `Loading 3D model… ${pct}%`;
         if (pct >= 100) {
-          setTimeout(() => progress.classList.add("hidden"), 250);
+          setTimeout(() => progress.classList.add("hidden"), 400);
         }
+      });
+
+      viewer.addEventListener("load", () => {
+        progress.classList.add("hidden");
       });
 
       viewer.addEventListener("error", () => {

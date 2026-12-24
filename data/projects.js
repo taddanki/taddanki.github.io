@@ -68,62 +68,52 @@ window.PORTFOLIO_CONFIG = {
 
 window.PORTFOLIO_PROJECTS = [
   {
-    id: "mounting-flange",
+    id: "exploded-rc-car",
     code: "PRJ-01",
-    title: "Machined Mounting Flange (3D Demo)",
-    subtitle: "Sample project demonstrating the built-in interactive .glb 3D viewer.",
-    category: "CAD & Mechanical",
+    title: "Mecanum RC Car with Robotic Arm",
+    subtitle: "Exploded SolidWorks assembly with 4-wheel omnidirectional drive, Arduino electronics, sensors, and an articulated gripper arm.",
+    category: "Assemblies",
     year: "2026",
-    coverImage: "assets/images/project-gearbox.svg",
-    coverAlt: "Isometric wireframe placeholder of a machined mounting flange assembly",
+    coverImage: "assets/images/project-rc-car.svg",
+    coverAlt: "Exploded isometric schematic of a Mecanum RC car with a mounted robotic arm",
     summary:
-      "Replace this sample with your own part. Includes a real local .glb file so you can preview orbit, zoom, auto-rotate, and fullscreen controls right away.",
-    tags: ["SolidWorks", "GLB Demo", "CNC"],
+      "Multi-deck rover featuring four Mecanum wheels, 6V gearbox DC motors, ultrasonic and color sensors, and a multi-servo robotic arm. Includes the interactive 3D exploded view.",
+    tags: ["SolidWorks", "Robotics", "Exploded 3D"],
     specs: [
-      { label: "Software", value: "SolidWorks 2025" },
-      { label: "Role", value: "Mechanical Design" },
-      { label: "Material", value: "6061-T6 Aluminum" },
-      { label: "Process", value: "3-Axis CNC Milling" }
+      { label: "Software", value: "SolidWorks / Visualize" },
+      { label: "Drive System", value: "4× Mecanum + 6V DC Motors" },
+      { label: "Manipulator", value: "Arm + Gripper (MG996R & 9g)" },
+      { label: "Electronics", value: "Arduino · HC-SR04 · Color Sensor" }
     ],
-    // Real self-contained sample model included in assets/models/
-    modelUrl: "assets/models/sample-flange.glb",
-    modelPoster: "assets/images/project-gearbox.svg",
+    modelUrl: "assets/models/exploded_RC_CAR_V1.glb",
+    modelPoster: "assets/images/project-rc-car.svg",
     modelNote:
-      "Showing the included procedural sample (assets/models/sample-flange.glb). Swap modelUrl for your own exported SolidWorks or Autodesk Fusion .glb file. Note: local .glb files require GitHub Pages or a local server (e.g. python -m http.server).",
-    // Optional iframe alternative (e.g. Fusion Web Viewer share link or Sketchfab embed):
-    // embedUrl: "",
+      "Exploded assembly exported from SolidWorks Visualize (assets/models/exploded_RC_CAR_V1.glb, 33.95 MB, ~612k triangles — may take a few seconds to load). Note: local .glb files require GitHub Pages or a local HTTP server.",
     gallery: [
       {
-        src: "assets/images/project-gearbox.svg",
-        alt: "Isometric wireframe illustration of the mounting flange",
-        caption: "Placeholder render — drop your PNG/JPG/WebP renders into assets/images/."
-      },
-      {
-        src: "assets/images/project-bracket.svg",
-        alt: "Orthographic drawing views placeholder",
-        caption: "Add as many gallery images as you like: CAD views, FEA plots, and physical build photos."
+        src: "assets/images/project-rc-car.svg",
+        alt: "Exploded isometric schematic of the RC car assembly",
+        caption: "Placeholder illustration — replace with a SolidWorks Visualize render or build photo in assets/images/."
       }
     ],
     sections: [
       {
         heading: "Overview",
         paragraphs: [
-          "This sample card demonstrates how a project with an interactive 3D model looks on your portfolio. Click the Interactive 3D tab to inspect the included mounting flange model in the browser."
+          "Full exploded CAD assembly of a Mecanum-drive RC car topped with an articulated robotic arm and gripper. Switch to the Interactive 3D tab to orbit and zoom through every layer of the design."
         ]
       },
       {
-        heading: "How to Replace It",
+        heading: "Key Sub-Assemblies",
         bullets: [
-          "Export your part or assembly from SolidWorks or Autodesk Fusion as a .glb file (see GUIDE_3D_MODELS.md).",
-          "Save it under assets/models/ and update modelUrl in data/projects.js.",
-          "Replace coverImage and gallery entries with your screenshots or renders."
+          "Three-tier chassis (bottom, middle, and upper plates) joined with standoffs/spacers.",
+          "Four Mecanum roller wheels driven by 6V gearbox DC motors, mounting brackets, and lock-nut shafts.",
+          "Multi-jointed robotic arm with shoulder joint, 3 link segments, MG996R and 9g micro servos, and gripper.",
+          "Arduino controller, HC-SR04 ultrasonic sensor with mounting bracket, and color sensor."
         ]
       }
     ],
-    links: [
-      // { label: "Fusion Web View", href: "https://a360.co/...", primary: true },
-      // { label: "Download STEP", href: "assets/models/flange.step" }
-    ]
+    links: []
   },
   {
     id: "topology-bracket",
