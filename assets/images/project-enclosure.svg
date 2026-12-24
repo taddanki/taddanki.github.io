@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <pattern id="g3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1e293b" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#eef2f6"/>
+  <rect width="800" height="500" fill="url(#g3)"/>
+
+  <!-- Exploded two-piece enclosure schematic -->
+  <g stroke="#1e293b" stroke-width="2" stroke-linejoin="round">
+    <!-- Bottom shell -->
+    <polygon points="210,315 400,245 590,315 400,385" fill="#cbd5e1"/>
+    <polygon points="210,315 400,385 400,425 210,355" fill="#94a3b8"/>
+    <polygon points="590,315 400,385 400,425 590,355" fill="#64748b"/>
+
+    <!-- Internal PCB plate -->
+    <polygon points="275,268 400,222 525,268 400,314" fill="#d1fae5" stroke="#0f766e"/>
+    <circle cx="330" cy="268" r="5" fill="#0f766e" stroke="none"/>
+    <circle cx="470" cy="268" r="5" fill="#0f766e" stroke="none"/>
+    <rect x="372" y="252" width="56" height="26" transform="skewX(-18)" fill="#0f766e" fill-opacity="0.25" stroke="#0f766e" stroke-width="1.4"/>
+
+    <!-- Guide dashed lines -->
+    <g stroke="#1d56c9" stroke-width="1.2" stroke-dasharray="5 5" stroke-opacity="0.65">
+      <line x1="255" y1="168" x2="255" y2="310"/>
+      <line x1="545" y1="168" x2="545" y2="310"/>
+      <line x1="400" y1="108" x2="400" y2="222"/>
+    </g>
+
+    <!-- Top cover -->
+    <polygon points="210,152 400,82 590,152 400,222" fill="#f8fafc"/>
+    <polygon points="210,152 400,222 400,248 210,178" fill="#e2e8f0"/>
+    <polygon points="590,152 400,222 400,248 590,178" fill="#cbd5e1"/>
+
+    <!-- Recessed vents on lid -->
+    <g stroke="#334155" stroke-width="1.6" fill="none">
+      <line x1="350" y1="142" x2="412" y2="119"/>
+      <line x1="366" y1="148" x2="428" y2="125"/>
+      <line x1="382" y1="154" x2="444" y2="131"/>
+      <line x1="398" y1="160" x2="460" y2="137"/>
+    </g>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155">
+    <text x="28" y="34">EXP 03 // EXPLODED HOUSING VIEW</text>
+    <text x="28" y="472">PLACEHOLDER — SWAP WITH RENDERS &amp; PROTOTYPE PHOTOS</text>
+    <text x="772" y="472" text-anchor="end">M3 HEAT-SET INSERTS</text>
+  </g>
+</svg>

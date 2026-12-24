@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Mechanical Design &amp; CAD Engineering</title>
+  <meta
+    name="description"
+    content="Engineering and CAD portfolio showcasing mechanical design projects, renders, prototypes, and interactive 3D models from Autodesk Fusion and SolidWorks."
+  />
+
+  <!-- Fonts (gracefully falls back to system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Apply saved theme before paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google <model-viewer> for interactive .glb / .gltf 3D CAD models -->
+  <script
+    type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"
+  ></script>
+</head>
+<body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text" id="brandName">Tarun Addanki</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle light / dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow mono" id="heroEyebrow">Mechanical Design · CAD · Prototyping</p>
+          <h1 id="heroHeadline">Designing functional parts, assemblies, and physical prototypes.</h1>
+          <p class="hero-lead" id="heroLead">
+            A curated collection of engineering work built with Autodesk Fusion and SolidWorks—complete with renders, build notes, and interactive 3D models.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore Projects</a>
+            <a class="btn btn-secondary" href="#contact" id="heroSecondaryBtn">Get in Touch</a>
+          </div>
+        </div>
+
+        <aside class="hero-spec-card" aria-label="Quick profile details">
+          <div class="spec-card-header mono">
+            <span>SPEC SHEET</span>
+            <span class="status-pill"><span class="status-dot"></span><span id="availabilityText">Open to Opportunities</span></span>
+          </div>
+          <dl class="spec-list" id="heroSpecs"></dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker mono">01 / SELECTED WORK</p>
+            <h2>Projects</h2>
+          </div>
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+
+        <p class="empty-state hidden" id="emptyState">
+          No projects match this filter yet.
+        </p>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="section-kicker mono">02 / ABOUT</p>
+          <h2 id="aboutTitle">Turning concepts into manufacturable geometry.</h2>
+          <div class="about-body" id="aboutBody"></div>
+        </div>
+
+        <div class="capabilities-panel">
+          <h3 class="mono panel-title">TOOLS &amp; CAPABILITIES</h3>
+          <div class="capability-groups" id="capabilityGroups"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container contact-card">
+        <div>
+          <p class="section-kicker mono">03 / CONTACT</p>
+          <h2>Let&rsquo;s build something together.</h2>
+          <p class="contact-copy" id="contactCopy">
+            Have a question about a design, CAD workflow, or collaboration opportunity? Reach out anytime.
+          </p>
+        </div>
+        <div class="contact-links" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner mono">
+      <span id="footerCopy">© 2026 Tarun Addanki</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div
+    class="modal-backdrop hidden"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <div class="modal-meta mono">
+          <span id="modalIndex">PRJ-01</span>
+          <span class="meta-sep">·</span>
+          <span id="modalCategory">CAD &amp; Mechanical</span>
+          <span class="meta-sep">·</span>
+          <span id="modalYear">2026</span>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-scroll">
+        <div class="modal-layout">
+          <!-- Media Column -->
+          <div class="modal-media">
+            <div class="media-tabs" id="mediaTabs" role="tablist">
+              <button
+                class="media-tab active"
+                type="button"
+                role="tab"
+                data-tab="gallery"
+                aria-selected="true"
+                id="tabGallery"
+              >
+                Photos &amp; Renders
+              </button>
+              <button
+                class="media-tab"
+                type="button"
+                role="tab"
+                data-tab="model"
+                aria-selected="false"
+                id="tabModel"
+              >
+                Interactive 3D
+              </button>
+            </div>
+
+            <!-- Gallery Panel -->
+            <div class="media-panel" id="panelGallery">
+              <div class="gallery-stage">
+                <img id="galleryMainImage" src="" alt="" />
+                <button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Previous image">
+                  ‹
+                </button>
+                <button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Next image">
+                  ›
+                </button>
+              </div>
+              <p class="gallery-caption" id="galleryCaption"></p>
+              <div class="gallery-thumbs" id="galleryThumbs"></div>
+            </div>
+
+            <!-- 3D Model Panel -->
+            <div class="media-panel hidden" id="panelModel">
+              <div class="viewer-stage" id="viewerStage"></div>
+              <div class="viewer-toolbar" id="viewerToolbar">
+                <div class="viewer-controls">
+                  <button class="viewer-btn" id="btnAutoRotate" type="button" aria-pressed="true">
+                    Auto-rotate: On
+                  </button>
+                  <button class="viewer-btn" id="btnResetCamera" type="button">
+                    Reset View
+                  </button>
+                  <button class="viewer-btn" id="btnFullscreen" type="button">
+                    Fullscreen
+                  </button>
+                </div>
+                <span class="viewer-hint mono">Drag to orbit · Scroll to zoom · Right-click to pan</span>
+              </div>
+              <p class="viewer-note" id="viewerNote"></p>
+            </div>
+          </div>
+
+          <!-- Details Column -->
+          <div class="modal-details">
+            <h2 id="modalTitle">Project Title</h2>
+            <p class="modal-subtitle" id="modalSubtitle"></p>
+
+            <dl class="modal-specs" id="modalSpecs"></dl>
+
+            <div class="modal-description" id="modalDescription"></div>
+
+            <div class="modal-tags" id="modalTags"></div>
+
+            <div class="modal-links" id="modalLinks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data first so it works cleanly even without a bundler -->
+  <script src="data/projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
