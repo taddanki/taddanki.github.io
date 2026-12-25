@@ -94,9 +94,9 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         label: "Exploded",
-        url: "assets/models/exploded_RC_CAR_V1.glb",
+        url: "assets/models/compressed_exploded_RC_CAR_V1.draco.glb",
         poster: "assets/images/project-rc-car.svg",
-        note: "Exploded view exported from SolidWorks Visualize (33.95 MB, uncompressed — may take a few seconds to load)."
+        note: "Exploded view exported from SolidWorks Visualize with Draco compression (2.80 MB). Drag to orbit, scroll to zoom."
       }
     ],
     gallery: [
