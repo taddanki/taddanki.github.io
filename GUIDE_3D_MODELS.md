@@ -37,7 +37,7 @@ Autodesk Fusion **does not** include a built-in `.glb` / `.gltf` exporter in *Fi
    - **Format:** `glTF Binary (.glb)`
    - **Transform:** check `+Y Up` (default)
    - **Data → Compression:** *(optional)* enable **Draco compression** to shrink large assemblies by 50–80%.
-8. Save directly to `assets/models/your-project.glb`.
+8. Save directly to `assets/models/<project>/your-project.glb`.
 
 ### Option B: Direct Export via a Fusion Add-in
 Third-party add-ins on the **Autodesk App Store** add one-click `.glb` export straight inside Fusion (e.g., *ProtoTech GLTF Exporter* or *SimLab glTF Exporter*). Most are paid or trial-limited, so Option A is best for occasional portfolio updates.
@@ -63,7 +63,7 @@ SolidWorks includes a built-in **Extended Reality (XR)** exporter that outputs `
    - Tessellation / mesh quality (start with medium so the file stays lightweight)
    - Display states, exploded views, or motion studies (optional)
    - **Draco compression** (strongly recommended for assemblies)
-6. Save directly to `assets/models/your-project.glb`.
+6. Save directly to `assets/models/<project>/your-project.glb`.
 
 ### Option B: SOLIDWORKS Visualize
 If you have **SOLIDWORKS Visualize**:
@@ -77,17 +77,16 @@ If you have **SOLIDWORKS Visualize**:
 
 ## Adding the Model to Your Site
 
-1. Drop your `.glb` file into `assets/models/` (for example, `assets/models/gearbox.glb`).
+1. Drop your `.glb` file into `assets/models/<project>/` (for example, `assets/models/gearbox/gearbox.glb`).
 2. Open `data/projects.js` and edit your project entry:
 
 ```js
 {
   id: "planetary-gearbox",
-  code: "PRJ-01",
   title: "3D-Printed Planetary Gearbox",
   // ...
-  modelUrl: "assets/models/gearbox.glb",
-  modelPoster: "assets/images/gearbox-render.png", // shown while loading
+  modelUrl: "assets/models/gearbox/gearbox.glb",
+  modelPoster: "assets/images/gearbox/render.png", // shown while loading
   modelNote: "Drag to orbit, scroll to zoom. Exported from SolidWorks as GLB.",
   // Leave embedUrl empty when using modelUrl:
   embedUrl: ""

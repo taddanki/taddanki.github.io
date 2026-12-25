@@ -3,6 +3,7 @@
 
   const config = window.PORTFOLIO_CONFIG || {};
   const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+  const accessibility = window.PORTFOLIO_ACCESSIBILITY || null;
 
   // State
   let activeProject = null;
@@ -114,6 +115,57 @@
     });
   }
 
+  // Build a reusable card element for both Projects and Accessibility sections
+  function createProjectCard(project) {
+    const card = createEl("button", "project-card");
+    card.type = "button";
+    card.addEventListener("click", () => openModal(project, card));
+
+    // Media
+    const media = createEl("div", "card-media");
+    const img = document.createElement("img");
+    img.src = project.coverImage || (project.gallery && project.gallery[0] && project.gallery[0].src) || "";
+    img.alt = project.coverAlt || project.title || "Project image";
+    img.loading = "lazy";
+    media.appendChild(img);
+
+    // 3D badge overlay
+    if (has3D(project)) {
+      const badges = createEl("div", "card-badges");
+      const b3d = createEl("span", "badge-3d");
+      b3d.innerHTML =
+        '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>3D</span>';
+      badges.appendChild(b3d);
+      media.appendChild(badges);
+    }
+    card.appendChild(media);
+
+    // Body
+    const body = createEl("div", "card-body");
+    if (project.year) {
+      const meta = createEl("div", "card-meta mono");
+      meta.appendChild(createEl("span", "", project.year));
+      body.appendChild(meta);
+    }
+
+    body.appendChild(createEl("h3", "card-title", project.title));
+    if (project.summary) {
+      body.appendChild(createEl("p", "card-summary", project.summary));
+    }
+
+    const footer = createEl("div", "card-footer");
+    const tagRow = createEl("div", "tag-row");
+    (project.tags || []).slice(0, 3).forEach((t) => {
+      tagRow.appendChild(createEl("span", "tag", t));
+    });
+    footer.appendChild(tagRow);
+    footer.appendChild(createEl("span", "card-arrow mono", "View →"));
+    body.appendChild(footer);
+
+    card.appendChild(body);
+    return card;
+  }
+
   // Project cards
   function renderProjects() {
     const grid = $("projectGrid");
@@ -127,53 +179,28 @@
     empty.classList.add("hidden");
 
     projects.forEach((project) => {
-      const card = createEl("button", "project-card");
-      card.type = "button";
-      card.addEventListener("click", () => openModal(project, card));
+      grid.appendChild(createProjectCard(project));
+    });
+  }
 
-      // Media
-      const media = createEl("div", "card-media");
-      const img = document.createElement("img");
-      img.src = project.coverImage || (project.gallery && project.gallery[0] && project.gallery[0].src) || "";
-      img.alt = project.coverAlt || project.title || "Project image";
-      img.loading = "lazy";
-      media.appendChild(img);
+  // Accessibility Devices section (Tikkun Olam Makers)
+  function renderAccessibility() {
+    const section = $("accessibility");
+    if (!section) return;
+    const items = accessibility && Array.isArray(accessibility.items) ? accessibility.items : [];
+    if (!items.length) {
+      section.classList.add("hidden");
+      return;
+    }
+    section.classList.remove("hidden");
+    if (accessibility.kicker) $("accessibilityKicker").textContent = accessibility.kicker;
+    if (accessibility.title) $("accessibilityTitle").textContent = accessibility.title;
+    if (accessibility.intro) $("accessibilityIntro").textContent = accessibility.intro;
 
-      // 3D badge overlay
-      if (has3D(project)) {
-        const badges = createEl("div", "card-badges");
-        const b3d = createEl("span", "badge-3d");
-        b3d.innerHTML =
-          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>3D</span>';
-        badges.appendChild(b3d);
-        media.appendChild(badges);
-      }
-      card.appendChild(media);
-
-      // Body
-      const body = createEl("div", "card-body");
-      if (project.year) {
-        const meta = createEl("div", "card-meta mono");
-        meta.appendChild(createEl("span", "", project.year));
-        body.appendChild(meta);
-      }
-
-      body.appendChild(createEl("h3", "card-title", project.title));
-      if (project.summary) {
-        body.appendChild(createEl("p", "card-summary", project.summary));
-      }
-
-      const footer = createEl("div", "card-footer");
-      const tagRow = createEl("div", "tag-row");
-      (project.tags || []).slice(0, 3).forEach((t) => {
-        tagRow.appendChild(createEl("span", "tag", t));
-      });
-      footer.appendChild(tagRow);
-      footer.appendChild(createEl("span", "card-arrow mono", "View →"));
-      body.appendChild(footer);
-
-      card.appendChild(body);
-      grid.appendChild(card);
+    const grid = $("accessibilityGrid");
+    grid.innerHTML = "";
+    items.forEach((item) => {
+      grid.appendChild(createProjectCard(item));
     });
   }
 
@@ -537,5 +564,6 @@
   initTheme();
   renderProfile();
   renderProjects();
+  renderAccessibility();
   initModal();
 })();

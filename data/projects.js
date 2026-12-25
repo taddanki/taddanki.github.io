@@ -8,48 +8,53 @@
 
 window.PORTFOLIO_CONFIG = {
   name: "Tarun Addanki",
-  eyebrow: "Mechanical Design · CAD · Prototyping",
-  headline: "Designing functional parts, assemblies, and physical prototypes.",
+  eyebrow: "Mechanical Engineering · CAD · Additive Manufacturing",
+  headline: "Designing functional mechanisms, CAD assemblies, and 3D-printed prototypes.",
   lead:
-    "A curated engineering portfolio featuring CAD assemblies, renders, fabrication notes, and interactive 3D models built in Autodesk Fusion and SolidWorks.",
-  availability: "Open to Opportunities",
+    "Mechanical Engineering undergraduate and Albert Dorman Honors Scholar at NJIT with hands-on experience in CAD modeling (SolidWorks, Autodesk Fusion, Onshape) and design for additive manufacturing (DfAM).",
+  availability: "Seeking ME Internship",
 
   heroSpecs: [
-    { label: "Focus", value: "Mechanical & Product Design" },
-    { label: "Primary CAD", value: "Autodesk Fusion · SolidWorks" },
-    { label: "Fabrication", value: "3D Printing · CNC · Sheet Metal" },
-    { label: "Location", value: "Your City, State" }
+    { label: "Education", value: "NJIT · B.S. Mechanical Eng. (2030)" },
+    { label: "Primary CAD", value: "SolidWorks · Fusion · Onshape" },
+    { label: "Fabrication", value: "DfAM · FDM Printing · Laser Cutting" },
+    { label: "Location", value: "Monroe Township, NJ" }
   ],
 
   aboutTitle: "Turning concepts into manufacturable geometry.",
   aboutParagraphs: [
-    "Replace this paragraph with a short introduction about your background, what kinds of problems you enjoy solving, and your approach to CAD modeling, simulation, and hands-on prototyping.",
-    "Whether it is a tightly packaged enclosure, a multi-body SolidWorks assembly, or a quick 3D-printed fixture, this template lets you pair renders and build photos with interactive browser-based 3D models."
+    "I am a Mechanical Engineering undergraduate and Albert Dorman Honors Scholar at the New Jersey Institute of Technology (GPA: 4.0; minors in Manufacturing Engineering Technology and Advanced Building Systems; expected May 2030).",
+    "My work focuses on practical CAD design, prototyping, and design for additive manufacturing—from Project Protheon (a $500 myoelectric prosthetic hand PLTW Capstone) to the Customizable RC Car for Education and custom accessibility devices as Project Lead for Tikkun Olam Makers at NJIT.",
+    "Previously, I served as Engineering Content Apprentice for 3D Design and Printing and President of the 3D Design Club (30+ students) at Monroe Township High School, mentoring students in CAD fundamentals, slicing, and FDM 3D printing."
   ],
 
   capabilities: [
     {
-      group: "CAD & Simulation",
-      items: ["Autodesk Fusion", "SolidWorks", "Parametric Modeling", "Assemblies & Drawings", "FEA / Static Analysis"]
+      group: "CAD & Modeling",
+      items: ["SolidWorks", "Autodesk Fusion", "Onshape", "AutoCAD", "Autodesk Revit"]
     },
     {
-      group: "Manufacturing & Prototyping",
-      items: ["FDM / SLA 3D Printing", "DFM / DFA", "Tolerancing (GD&T)", "Laser Cutting", "Basic Machining"]
+      group: "Manufacturing & Fabrication",
+      items: ["DfAM", "Bambu Studio (X1 Carbon)", "Cura", "FabLight", "CO2 Laser Cutting"]
     },
     {
-      group: "Visualization & Documentation",
-      items: ["Photoreal Renders", "Exploded Views", "GLB / glTF Web 3D", "BOM & Build Guides"]
+      group: "Programming & Analysis",
+      items: ["MATLAB", "Python", "Arduino", "Excel", "Vernier", "Google Antigravity"]
+    },
+    {
+      group: "Tools & Software",
+      items: ["Technical Documentation & Drafting", "MS Office", "Google Workspace", "Overleaf"]
     }
   ],
 
   contactCopy:
-    "Interested in collaborating, hiring, or talking shop about CAD and fabrication? Feel free to reach out.",
+    "Seeking a mechanical engineering internship to contribute practical design, fabrication, and analytical problem-solving skills. Feel free to reach out anytime.",
   contactLinks: [
-    { label: "Email Me", href: "mailto:you@example.com", primary: true },
+    { label: "Email Me", href: "mailto:tarun.addanki@yahoo.com", primary: true },
     { label: "GitHub", href: "https://github.com/taddanki", external: true },
-    { label: "LinkedIn", href: "https://www.linkedin.com/", external: true }
-    // Uncomment once you add assets/resume.pdf:
-    // { label: "Resume (PDF)", href: "assets/resume.pdf", external: true }
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/tarunaddanki", external: true }
+    // Uncomment once you add a PDF resume to assets/docs/:
+    // { label: "Resume (PDF)", href: "assets/docs/resume.pdf", external: true }
   ],
 
   footerText: "© 2026 Tarun Addanki · Hosted on GitHub Pages"
@@ -58,184 +63,199 @@ window.PORTFOLIO_CONFIG = {
 /* ==========================================================================
    Projects List
    To add a new project: copy one object below, update its fields, drop your
-   images into assets/images/, and (optionally) drop a .glb file into
-   assets/models/ and set `modelUrl`.
+   images into assets/images/<project>/, docs into assets/docs/<project>/,
+   and (optionally) .glb files into assets/models/<project>/.
 
    3D Model Options (pick one per project, or leave empty):
-   - models: [{ label: "Assembled", url: "assets/models/a.glb", poster: "...", note: "..." }, ...]
+   - models: [{ label: "Assembled", url: "assets/models/<project>/a.glb", poster: "...", note: "..." }, ...]
      (renders a toggle bar to switch between multiple 3D views of the same project)
-   - modelUrl: "assets/models/your-part.glb"   (single self-hosted GLB)
-   - embedUrl: "https://..."                   (Fusion Share / Sketchfab iframe)
+   - modelUrl: "assets/models/<project>/your-part.glb"   (single self-hosted GLB)
+   - embedUrl: "https://..."                             (Fusion Share / Sketchfab iframe)
    ========================================================================== */
 
 window.PORTFOLIO_PROJECTS = [
   {
-    id: "rc-car",
-    title: "Mecanum RC Car with Robotic Arm",
-    subtitle: "SolidWorks assembly with 4-wheel omnidirectional drive, Arduino electronics, sensors, and an articulated gripper arm.",
-    year: "2026",
-    coverImage: "assets/images/project-rc-car.svg",
-    coverAlt: "Exploded isometric schematic of a Mecanum RC car with a mounted robotic arm",
+    id: "protheon",
+    title: "Project Protheon — Myoelectric Prosthetic Hand",
+    subtitle: "PLTW Capstone: affordable 5-finger myoelectric prosthetic hand built with EMG sensing, Arduino control, and DfAM 3D printing within a $500 budget.",
+    year: "Sep 2025 – Jun 2026",
+    coverImage: "assets/images/protheon/IMG_0566.JPEG",
+    coverAlt: "CAD render of the Protheon prosthetic hand showing articulated fingers, thumb, and palm housing",
     summary:
-      "Multi-deck rover featuring four Mecanum wheels, 6V gearbox DC motors, ultrasonic and color sensors, and a multi-servo robotic arm. Switch between Assembled and Exploded 3D views.",
-    tags: ["SolidWorks", "Robotics", "3D CAD"],
+      "Affordable 5-finger myoelectric prosthetic hand (“Prosthetics + Innovation”) engineered within a $500 budget using Fusion CAD, Bambu Lab X1 Carbon DfAM fabrication, Arduino, and MyoWare EMG sensors.",
+    tags: ["Autodesk Fusion", "DfAM", "MyoWare / Arduino"],
     specs: [
-      { label: "Software", value: "SolidWorks / Visualize" },
-      { label: "Drive System", value: "4× Mecanum + 6V DC Motors" },
-      { label: "Manipulator", value: "Arm + Gripper (MG996R & 9g)" },
-      { label: "Electronics", value: "Arduino · HC-SR04 · Color Sensor" }
+      { label: "Timeline", value: "Sep 2025 – Jun 2026" },
+      { label: "Context", value: "PLTW Capstone (Team)" },
+      { label: "Budget", value: "Under $500" },
+      { label: "CAD & Mfg", value: "Fusion · Bambu Lab X1 Carbon" },
+      { label: "Electronics", value: "Arduino · MyoWare EMG" },
+      { label: "Organizations", value: "e-NABLE · Monroe Ed. Foundation" }
+    ],
+    modelUrl: "",
+    embedUrl: "",
+    gallery: [
+      {
+        src: "assets/images/protheon/IMG_0566.JPEG",
+        alt: "CAD render of the Protheon prosthetic hand assembly",
+        caption: "Full hand CAD render showing the palm housing, thumb, and four articulated finger assemblies."
+      },
+      {
+        src: "assets/images/protheon/IMG_0565.JPEG",
+        alt: "Engineering drawing of the Protheon finger assembly dated 6/14/2026",
+        caption: "Engineering drawing (Protheon Hand 4-23, Section A-A 1:1) detailing the distal/proximal links, bevel gear, ball joint, motor fitment, and wire routing."
+      },
+      {
+        src: "assets/images/protheon/IMG_0564.JPEG",
+        alt: "3D-printed bevel-geared prosthetic finger joint held in hand",
+        caption: "Physical 3D-printed finger joint prototype (Bambu Lab X1 Carbon) testing bevel-gear knuckle articulation and M2 fastener fit."
+      }
+    ],
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "Project Protheon (PLTW Capstone — “Prosthetics + Innovation: Because mobility should never be a luxury”) is an affordable, working 5-finger myoelectric prosthetic hand prototype developed from September 2025 to June 2026 within a $500 budget.",
+          "Commercial myoelectric hands typically cost $20,000–$100,000, leaving many underinsured patients without access—including roughly 19,400 people under 65 in New Jersey alone seeking affordable prosthetic devices."
+        ]
+      },
+      {
+        heading: "Mechanical Design & Fabrication",
+        bullets: [
+          "Led mechanical design and CAD in Autodesk Fusion, producing parametric multi-finger components (bevel-geared motor joints, distal/proximal links, and ball-joint palm interface) and technical drawings.",
+          "Detailed the Protheon Hand 4-23 drawing with internal cavities for motor fitment, wire routing channels, and M2×0.4 6H fasteners.",
+          "Led all 3D-printed fabrication on a Bambu Lab X1 Carbon, applying Design for Additive Manufacturing (DfAM) to hold tight tolerances for moving joints and standardized hardware."
+        ]
+      },
+      {
+        heading: "Controls & Project Management",
+        bullets: [
+          "Collaborated on embedded control firmware using Arduino and MyoWare EMG sensors to translate muscle signal thresholds into responsive multi-finger grip actuation.",
+          "Managed project purchase orders, Gantt chart scheduling, and outreach materials (including partnership brochure) with e-NABLE and the Monroe Education Foundation."
+        ]
+      }
+    ],
+    links: [
+      { label: "View 3D in Autodesk Fusion", href: "https://a360.co/4fV4mFy", primary: true },
+      { label: "View Brochure (PDF)", href: "assets/docs/protheon/Prosthetics%20Brochure.pdf" }
+    ]
+  },
+  {
+    id: "rc-car",
+    title: "Customizable RC Car for Education",
+    subtitle: "NJIT project: fully 3D-printed Mecanum RC car with a triple dovetail rail system, robotic arm, and ESP32 control.",
+    year: "Sep 2026 – Present",
+    coverImage: "assets/images/rc-car/project-rc-car.svg",
+    coverAlt: "Exploded isometric schematic of the earlier V1 Mecanum RC car with a mounted robotic arm",
+    summary:
+      "Designing a customizable, fully 3D-printed RC car to encourage kids to tinker and build engineering skills—featuring Mecanum wheels, a robotic arm, triple dovetail rail add-ons, and ESP32 control.",
+    tags: ["SolidWorks", "ESP32", "3D Printing"],
+    specs: [
+      { label: "Timeline", value: "Sep 2026 – Present" },
+      { label: "Affiliation", value: "NJIT" },
+      { label: "CAD & Mfg", value: "SolidWorks · Fully 3D Printed" },
+      { label: "Current Control", value: "ESP32 · Google Antigravity" }
     ],
     models: [
       {
-        label: "Assembled",
-        url: "assets/models/RC_Car_V1.glb",
-        poster: "assets/images/project-rc-car.svg",
-        note: "Assembled view exported from SolidWorks with Draco compression (2.24 MB). Drag to orbit, scroll to zoom."
+        label: "Assembled (V1)",
+        url: "assets/models/rc-car/RC_Car_V1.glb",
+        poster: "assets/images/rc-car/project-rc-car.svg",
+        note: "Earlier V1 revision exported from SolidWorks with Draco compression (2.24 MB, Arduino/HC-SR04/color sensor layout). Drag to orbit, scroll to zoom."
       },
       {
-        label: "Exploded",
-        url: "assets/models/compressed_exploded_RC_CAR_V1.draco.glb",
-        poster: "assets/images/project-rc-car.svg",
-        note: "Exploded view exported from SolidWorks Visualize with Draco compression (2.80 MB). Drag to orbit, scroll to zoom."
+        label: "Exploded (V1)",
+        url: "assets/models/rc-car/compressed_exploded_RC_CAR_V1.draco.glb",
+        poster: "assets/images/rc-car/project-rc-car.svg",
+        note: "Earlier V1 exploded view exported from SolidWorks Visualize with Draco compression (2.80 MB). Drag to orbit, scroll to zoom."
       }
     ],
     gallery: [
       {
-        src: "assets/images/project-rc-car.svg",
-        alt: "Exploded isometric schematic of the RC car assembly",
-        caption: "Placeholder illustration — replace with a SolidWorks Visualize render or build photo in assets/images/."
+        src: "assets/images/rc-car/project-rc-car.svg",
+        alt: "Exploded isometric schematic of the V1 RC car assembly",
+        caption: "Placeholder illustration of the earlier V1 revision — replace with a render or build photo in assets/images/rc-car/."
       }
     ],
     sections: [
       {
         heading: "Overview",
         paragraphs: [
-          "Full CAD assembly of a Mecanum-drive RC car topped with an articulated robotic arm and gripper. Open the Interactive 3D tab to switch between the Assembled and Exploded views directly in your browser."
+          "Designing a customizable remote-controlled car at NJIT to encourage kids to tinker and gain hands-on engineering skills."
         ]
       },
       {
-        heading: "Key Sub-Assemblies",
+        heading: "Design & Controls",
         bullets: [
-          "Three-tier chassis (bottom, middle, and upper plates) joined with standoffs/spacers.",
-          "Four Mecanum roller wheels driven by 6V gearbox DC motors, mounting brackets, and lock-nut shafts.",
-          "Multi-jointed robotic arm with shoulder joint, 3 link segments, MG996R and 9g micro servos, and gripper.",
-          "Arduino controller, HC-SR04 ultrasonic sensor with mounting bracket, and color sensor."
-        ]
-      }
-    ],
-    links: []
-  },
-  {
-    id: "topology-bracket",
-    title: "Lightweight Sensor Bracket",
-    subtitle: "Parametric structural bracket optimized for FDM prototyping.",
-    year: "2026",
-    coverImage: "assets/images/project-bracket.svg",
-    coverAlt: "Orthographic drafting placeholder of a structural bracket",
-    summary:
-      "Example project card showing how image-only entries appear alongside 3D-enabled projects while keeping the layout cohesive.",
-    tags: ["Autodesk Fusion", "FEA", "3D Printing"],
-    specs: [
-      { label: "Software", value: "Autodesk Fusion" },
-      { label: "Role", value: "CAD & Simulation" },
-      { label: "Material", value: "PETG / Aluminum" },
-      { label: "Weight Target", value: "< 120 g" }
-    ],
-    modelUrl: "",
-    embedUrl: "",
-    gallery: [
-      {
-        src: "assets/images/project-bracket.svg",
-        alt: "Orthographic drafting sheet placeholder",
-        caption: "Example multi-view technical drawing placeholder."
-      }
-    ],
-    sections: [
-      {
-        heading: "Challenge",
-        paragraphs: [
-          "Describe the engineering constraints here—target load, packaging envelope, mounting pattern, or manufacturing limitations."
+          "Fully 3D-printed design modeled in SolidWorks incorporating Mecanum wheels and an articulated robotic arm.",
+          "Customizable add-on system built around a triple dovetail rail design, including the robotic arm attachment.",
+          "Working with ESP32 and Google Antigravity to develop sensor, motor, and accessory control."
         ]
       },
       {
-        heading: "Approach & Outcome",
+        heading: "3D Model Note (V1 Revision)",
         paragraphs: [
-          "Summarize the design iterations, simulation checks, and final test results. Include key metrics (mass reduction, factor of safety, cycle time, cost) when you have them."
-        ]
-      }
-    ],
-    links: []
-  },
-  {
-    id: "instrument-enclosure",
-    title: "Modular Electronics Enclosure",
-    subtitle: "Two-piece snap-fit housing designed for rapid assembly and serviceability.",
-    year: "2025",
-    coverImage: "assets/images/project-enclosure.svg",
-    coverAlt: "CAD wireframe placeholder of a modular electronics enclosure",
-    summary:
-      "Template card for physical prototypes and product housings—great for pairing bench photos with exploded assembly renders.",
-    tags: ["Autodesk Fusion", "DFM", "SLA"],
-    specs: [
-      { label: "Software", value: "Autodesk Fusion" },
-      { label: "Role", value: "Enclosure Design" },
-      { label: "Fasteners", value: "M3 Heat-Set Inserts" },
-      { label: "Status", value: "Prototype Built" }
-    ],
-    modelUrl: "",
-    embedUrl: "",
-    gallery: [
-      {
-        src: "assets/images/project-enclosure.svg",
-        alt: "Exploded housing placeholder",
-        caption: "Swap in an exploded render showing internal PCB standoffs and cable routing."
-      }
-    ],
-    sections: [
-      {
-        heading: "Design Details",
-        bullets: [
-          "Draft angles and uniform wall thickness modeled for future injection molding.",
-          "Integrated thermal vents and recessed faceplate for flush hardware.",
-          "Tested clearances with caliper measurements across three printed revisions."
-        ]
-      }
-    ],
-    links: []
-  },
-  {
-    id: "articulated-arm",
-    title: "Articulated Camera / Tool Arm",
-    subtitle: "Multi-link adjustable assembly with friction joints and internal routing.",
-    year: "2025",
-    coverImage: "assets/images/project-arm.svg",
-    coverAlt: "Schematic wireframe placeholder of an articulated mechanical arm",
-    summary:
-      "Template card for multi-part SolidWorks or Fusion assemblies with motion studies, exploded views, and BOM documentation.",
-    tags: ["SolidWorks", "Assemblies", "Motion Study"],
-    specs: [
-      { label: "Software", value: "SolidWorks" },
-      { label: "Parts", value: "18 Unique Components" },
-      { label: "Reach", value: "420 mm" },
-      { label: "Payload", value: "1.5 kg" }
-    ],
-    modelUrl: "",
-    embedUrl: "",
-    gallery: [
-      {
-        src: "assets/images/project-arm.svg",
-        alt: "Articulated arm kinematic placeholder",
-        caption: "Include kinematic diagrams, motion study stills, or real-world mounting photos."
-      }
-    ],
-    sections: [
-      {
-        heading: "Overview",
-        paragraphs: [
-          "Use this section to walk reviewers through your assembly structure, mates/joints, tolerance stack-up, and lessons learned during prototyping."
+          "The interactive Assembled and Exploded 3D models attached here show an earlier V1 revision featuring a three-tier chassis, 4× 6V gearbox DC motors, MG996R and 9g servos, Arduino, HC-SR04 ultrasonic sensor, and color sensor."
         ]
       }
     ],
     links: []
   }
 ];
+
+/* ==========================================================================
+   Accessibility Devices (Tikkun Olam Makers — NJIT)
+   Displayed in its own section separate from Projects.
+   Each item uses the same card & modal format (supports gallery + 3D GLB).
+   ========================================================================== */
+
+window.PORTFOLIO_ACCESSIBILITY = {
+  kicker: "02 / TIKKUN OLAM MAKERS · NJIT",
+  title: "Accessibility Devices",
+  intro:
+    "As Project Lead for Tikkun Olam Makers at NJIT (Nov 2026 – Present), I lead CAD design for custom accessibility devices for the NJIT and Newark community and support events with local hospitals and organizations.",
+  items: [
+    {
+      id: "crutch-ratchet-connector",
+      title: "Forearm Crutch Ratchet Strap Connector",
+      subtitle: "Custom assistive hardware designed for Tikkun Olam Makers at NJIT.",
+      year: "Nov 2026 – Present",
+      coverImage: "assets/images/placeholders/project-arm.svg",
+      coverAlt: "Placeholder schematic for the forearm crutch ratchet strap connector",
+      summary:
+        "Ratchet strap connection developed for forearm crutches as part of custom accessibility device design for the NJIT and Newark community.",
+      tags: ["Tikkun Olam Makers", "CAD Design", "Accessibility"],
+      specs: [
+        { label: "Organization", value: "Tikkun Olam Makers (NJIT)" },
+        { label: "Role", value: "Project Lead" },
+        { label: "Timeline", value: "Nov 2026 – Present" },
+        { label: "Community", value: "NJIT & Newark, NJ" }
+      ],
+      modelUrl: "",
+      embedUrl: "",
+      gallery: [
+        {
+          src: "assets/images/placeholders/project-arm.svg",
+          alt: "Placeholder schematic",
+          caption: "Placeholder image — drop CAD renders or prototype photos into assets/images/tom/."
+        }
+      ],
+      sections: [
+        {
+          heading: "Overview",
+          paragraphs: [
+            "Created a ratchet strap connection for forearm crutches while leading CAD design for custom accessibility devices through Tikkun Olam Makers at NJIT."
+          ]
+        },
+        {
+          heading: "Community Impact",
+          bullets: [
+            "Actively leading CAD design for custom accessibility devices for the NJIT and Newark community.",
+            "Setting up and working events to support local hospitals and other organizations."
+          ]
+        }
+      ],
+      links: []
+    }
+  ]
+};
