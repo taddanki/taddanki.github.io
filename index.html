@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 
   <!-- Apply saved theme before paint to prevent flash -->
   <script>
@@ -50,7 +50,6 @@
 
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#projects">Projects</a>
-        <a href="#accessibility">Accessibility</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <button
@@ -252,28 +251,30 @@
               </div>
               <p class="viewer-note" id="viewerNote"></p>
             </div>
+
+            <!-- Action Links right under the media -->
+            <div class="modal-links" id="modalLinks"></div>
           </div>
 
-          <!-- Details Column -->
+          <!-- Header / Specs Column -->
           <div class="modal-details">
             <h2 id="modalTitle">Project Title</h2>
             <p class="modal-subtitle" id="modalSubtitle"></p>
 
             <dl class="modal-specs" id="modalSpecs"></dl>
 
-            <div class="modal-description" id="modalDescription"></div>
-
             <div class="modal-tags" id="modalTags"></div>
-
-            <div class="modal-links" id="modalLinks"></div>
           </div>
         </div>
+
+        <!-- Full-width Description wraps cleanly below the image -->
+        <div class="modal-description" id="modalDescription"></div>
       </div>
     </div>
   </div>
 
   <!-- Data first so it works cleanly even without a bundler -->
-  <script src="data/projects.js?v=7"></script>
+  <script src="data/projects.js?v=8"></script>
   <script src="app.js?v=3"></script>
 </body>
 </html>

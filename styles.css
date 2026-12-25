@@ -766,8 +766,8 @@ body.modal-open {
 
 .modal-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 28px;
   align-items: start;
 }
 
@@ -1094,8 +1094,15 @@ body.modal-open {
   color: var(--ink);
 }
 
+.modal-description {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  max-width: 78ch;
+}
+
 .modal-description h3 {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 600;
   margin: 18px 0 6px;
   color: var(--ink);
@@ -1107,7 +1114,7 @@ body.modal-open {
 
 .modal-description p,
 .modal-description li {
-  font-size: 0.93rem;
+  font-size: 0.95rem;
   color: var(--ink-secondary);
   margin: 0 0 10px;
 }
@@ -1121,16 +1128,14 @@ body.modal-open {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .modal-links {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
+  margin-top: 16px;
 }
 
 .modal-links .btn {

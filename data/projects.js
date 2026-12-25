@@ -115,23 +115,16 @@ window.PORTFOLIO_PROJECTS = [
       {
         heading: "Overview",
         paragraphs: [
-          "Project Protheon (PLTW Capstone — “Prosthetics + Innovation: Because mobility should never be a luxury”) is an affordable, working 5-finger myoelectric prosthetic hand prototype developed from September 2025 to June 2026 within a $500 budget.",
-          "Commercial myoelectric hands typically cost $20,000–$100,000, leaving many underinsured patients without access—including roughly 19,400 people under 65 in New Jersey alone seeking affordable prosthetic devices."
+          "PLTW Capstone prototype targeting the $20k–$100k cost barrier of commercial myoelectric hands. Engineered as a working 5-finger prosthetic hand within a $500 budget (Sep 2025 – Jun 2026)."
         ]
       },
       {
-        heading: "Mechanical Design & Fabrication",
+        heading: "Highlights",
         bullets: [
-          "Led mechanical design and CAD in Autodesk Fusion, producing parametric multi-finger components (bevel-geared motor joints, distal/proximal links, and ball-joint palm interface) and technical drawings.",
-          "Detailed the Protheon Hand 4-23 drawing with internal cavities for motor fitment, wire routing channels, and M2×0.4 6H fasteners.",
-          "Led all 3D-printed fabrication on a Bambu Lab X1 Carbon, applying Design for Additive Manufacturing (DfAM) to hold tight tolerances for moving joints and standardized hardware."
-        ]
-      },
-      {
-        heading: "Controls & Project Management",
-        bullets: [
-          "Collaborated on embedded control firmware using Arduino and MyoWare EMG sensors to translate muscle signal thresholds into responsive multi-finger grip actuation.",
-          "Managed project purchase orders, Gantt chart scheduling, and outreach materials (including partnership brochure) with e-NABLE and the Monroe Education Foundation."
+          "Mechanical CAD & drawings (Protheon Hand 4-23) in Autodesk Fusion: bevel-geared motor joints, ball-joint palm interface, internal wire routing, and M2×0.4 hardware.",
+          "Fabricated all 3D-printed parts on a Bambu Lab X1 Carbon using DfAM for tight moving-joint tolerances.",
+          "Collaborated on Arduino + MyoWare EMG firmware translating muscle signal thresholds into multi-finger grip actuation.",
+          "Managed purchase orders, Gantt scheduling, and outreach brochure with e-NABLE and the Monroe Education Foundation."
         ]
       }
     ],
@@ -218,18 +211,17 @@ window.PORTFOLIO_ACCESSIBILITY = {
     {
       id: "crutch-ratchet-connector",
       title: "Forearm Crutch Ratchet Strap Connector",
-      subtitle: "Custom assistive hardware designed for Tikkun Olam Makers at NJIT.",
+      subtitle: "Custom assistive attachment for forearm crutches.",
       year: "Nov 2026 – Present",
       coverImage: "assets/images/placeholders/project-arm.svg",
       coverAlt: "Placeholder schematic for the forearm crutch ratchet strap connector",
       summary:
-        "Ratchet strap connection developed for forearm crutches as part of custom accessibility device design for the NJIT and Newark community.",
+        "Ratchet strap connection designed for forearm crutches. More technical details and photos coming soon.",
       tags: ["Tikkun Olam Makers", "CAD Design", "Accessibility"],
       specs: [
         { label: "Organization", value: "Tikkun Olam Makers (NJIT)" },
-        { label: "Role", value: "Project Lead" },
         { label: "Timeline", value: "Nov 2026 – Present" },
-        { label: "Community", value: "NJIT & Newark, NJ" }
+        { label: "Status", value: "Details coming soon" }
       ],
       modelUrl: "",
       embedUrl: "",
@@ -244,14 +236,7 @@ window.PORTFOLIO_ACCESSIBILITY = {
         {
           heading: "Overview",
           paragraphs: [
-            "Created a ratchet strap connection for forearm crutches while leading CAD design for custom accessibility devices through Tikkun Olam Makers at NJIT."
-          ]
-        },
-        {
-          heading: "Community Impact",
-          bullets: [
-            "Actively leading CAD design for custom accessibility devices for the NJIT and Newark community.",
-            "Setting up and working events to support local hospitals and other organizations."
+            "Placeholder description for the forearm crutch ratchet strap connector. Problem statement, design iterations, materials, and test results will be added here."
           ]
         }
       ],
