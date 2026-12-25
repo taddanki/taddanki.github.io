@@ -42,6 +42,10 @@
     return getModels(project).length > 0 || Boolean(project.embedUrl && project.embedUrl.trim());
   }
 
+  function hasDrawing(project) {
+    return Boolean(project.drawingUrl && project.drawingUrl.trim());
+  }
+
   // Theme Toggle
   function initTheme() {
     const btn = $("themeToggle");
@@ -405,17 +409,45 @@
     }
   }
 
+  function mountDrawing(project) {
+    const stage = $("drawingStage");
+    const note = $("drawingNote");
+    stage.innerHTML = "";
+    const url = (project.drawingUrl || "").trim();
+    if (!url) return;
+
+    const iframe = document.createElement("iframe");
+    iframe.src = `${url}#view=FitH`;
+    iframe.title = `Engineering drawing for ${project.title}`;
+    iframe.setAttribute("loading", "lazy");
+    stage.appendChild(iframe);
+
+    note.textContent =
+      project.drawingNote ||
+      "Inline PDF preview (desktop browsers). On mobile, use the PDF button below to open full screen.";
+  }
+
   function setActiveTab(tab) {
     const isModel = tab === "model";
-    $("tabGallery").classList.toggle("active", !isModel);
-    $("tabGallery").setAttribute("aria-selected", String(!isModel));
+    const isDrawing = tab === "drawing";
+    const isGallery = !isModel && !isDrawing;
+
+    $("tabGallery").classList.toggle("active", isGallery);
+    $("tabGallery").setAttribute("aria-selected", String(isGallery));
     $("tabModel").classList.toggle("active", isModel);
     $("tabModel").setAttribute("aria-selected", String(isModel));
-    $("panelGallery").classList.toggle("hidden", isModel);
+    $("tabDrawing").classList.toggle("active", isDrawing);
+    $("tabDrawing").setAttribute("aria-selected", String(isDrawing));
+
+    $("panelGallery").classList.toggle("hidden", !isGallery);
     $("panelModel").classList.toggle("hidden", !isModel);
+    $("panelDrawing").classList.toggle("hidden", !isDrawing);
 
     if (isModel && activeProject && !$("viewerStage").hasChildNodes()) {
       mountViewer(activeProject);
+    }
+    if (isDrawing && activeProject && !$("drawingStage").hasChildNodes()) {
+      mountDrawing(activeProject);
     }
   }
 
@@ -473,15 +505,21 @@
       links.appendChild(a);
     });
 
-    // Reset 3D stage and show/hide 3D tab
+    // Reset 3D and drawing stages and show/hide tabs
     $("viewerStage").innerHTML = "";
+    $("drawingStage").innerHTML = "";
+    $("drawingNote").textContent = "";
     $("modelVariantBar").innerHTML = "";
     $("modelVariantBar").classList.add("hidden");
     const autoBtn = $("btnAutoRotate");
     autoBtn.setAttribute("aria-pressed", "true");
     autoBtn.textContent = "Auto-rotate: On";
+
     const show3DTab = has3D(project);
-    $("mediaTabs").classList.toggle("hidden", !show3DTab);
+    const showDrawingTab = hasDrawing(project);
+    $("tabModel").classList.toggle("hidden", !show3DTab);
+    $("tabDrawing").classList.toggle("hidden", !showDrawingTab);
+    $("mediaTabs").classList.toggle("hidden", !show3DTab && !showDrawingTab);
 
     renderGallery();
     setActiveTab("gallery");
@@ -495,6 +533,7 @@
     $("projectModal").classList.add("hidden");
     document.body.classList.remove("modal-open");
     $("viewerStage").innerHTML = ""; // Stop rendering WebGL context when closed
+    $("drawingStage").innerHTML = "";
     activeProject = null;
     if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
       lastFocusedElement.focus();
@@ -510,6 +549,7 @@
 
     $("tabGallery").addEventListener("click", () => setActiveTab("gallery"));
     $("tabModel").addEventListener("click", () => setActiveTab("model"));
+    $("tabDrawing").addEventListener("click", () => setActiveTab("drawing"));
 
     $("galleryPrev").addEventListener("click", () => stepGallery(-1));
     $("galleryNext").addEventListener("click", () => stepGallery(1));

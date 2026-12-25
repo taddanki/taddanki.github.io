@@ -136,63 +136,91 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "rc-car",
     title: "Customizable RC Car for Education",
-    subtitle: "NJIT project: fully 3D-printed Mecanum RC car with a triple dovetail rail system, robotic arm, and ESP32 control.",
+    subtitle: "NJIT FED 101-H05: fully 3D-printed Mecanum RC car with triple dovetail rails, robotic arm, and ESP32 app control.",
     year: "Sep 2026 – Present",
-    coverImage: "assets/images/rc-car/project-rc-car.svg",
-    coverAlt: "Exploded isometric schematic of the earlier V1 Mecanum RC car with a mounted robotic arm",
+    coverImage: "assets/images/rc-car/Full%20Asssembly%20(2).png",
+    coverAlt: "SolidWorks Visualize render of the assembled Customizable RC Car with triple dovetail rails, Mecanum wheels, and robotic arm",
     summary:
-      "Designing a customizable, fully 3D-printed RC car to encourage kids to tinker and build engineering skills—featuring Mecanum wheels, a robotic arm, triple dovetail rail add-ons, and ESP32 control.",
+      "Modular 3D-printed STEM rover with triple dovetail add-on rails, Mecanum wheels, robotic arm, ultrasonic/color sensors, and an ESP32 Bluetooth Android controller app.",
     tags: ["SolidWorks", "ESP32", "3D Printing"],
     specs: [
       { label: "Timeline", value: "Sep 2026 – Present" },
-      { label: "Affiliation", value: "NJIT" },
-      { label: "CAD & Mfg", value: "SolidWorks · Fully 3D Printed" },
-      { label: "Current Control", value: "ESP32 · Google Antigravity" }
+      { label: "Course", value: "NJIT FED 101-H05" },
+      { label: "Size & Weight", value: "236 × 122 × 127 mm · 1.6 kg" },
+      { label: "Prototype Cost", value: "~$166.89" },
+      { label: "Battery & Run Time", value: "3S 5200 mAh LiPo · 40 min" },
+      { label: "Control", value: "Maker ESP32 · Android · PS4" }
     ],
+    drawingUrl: "assets/docs/rc-car/Full%20Asssembly.pdf",
+    drawingNote: "SolidWorks D-size assembly drawing with 14-item BOM (desktop inline preview; use the button below on mobile or to download).",
     models: [
       {
         label: "Assembled (V1)",
         url: "assets/models/rc-car/RC_Car_V1.glb",
-        poster: "assets/images/rc-car/project-rc-car.svg",
-        note: "Earlier V1 revision exported from SolidWorks with Draco compression (2.24 MB, Arduino/HC-SR04/color sensor layout). Drag to orbit, scroll to zoom."
+        poster: "assets/images/rc-car/Full%20Asssembly%20(2).png",
+        note: "Earlier V1 revision exported from SolidWorks with Draco compression (2.24 MB). Drag to orbit, scroll to zoom."
       },
       {
         label: "Exploded (V1)",
         url: "assets/models/rc-car/compressed_exploded_RC_CAR_V1.draco.glb",
-        poster: "assets/images/rc-car/project-rc-car.svg",
+        poster: "assets/images/rc-car/Untitled%20Project%203.png",
         note: "Earlier V1 exploded view exported from SolidWorks Visualize with Draco compression (2.80 MB). Drag to orbit, scroll to zoom."
       }
     ],
     gallery: [
       {
-        src: "assets/images/rc-car/project-rc-car.svg",
-        alt: "Exploded isometric schematic of the V1 RC car assembly",
-        caption: "Placeholder illustration of the earlier V1 revision — replace with a render or build photo in assets/images/rc-car/."
+        src: "assets/images/rc-car/Full%20Asssembly%20(2).png",
+        alt: "SolidWorks Visualize render of the assembled Mecanum RC car with robotic arm",
+        caption: "Assembled CAD render showing the triple dovetail top deck, robotic arm, Mecanum wheels, and HC-SR04 ultrasonic sensor."
+      },
+      {
+        src: "assets/images/rc-car/Untitled%20Project%203.png",
+        alt: "Exploded CAD render of the three-tier RC car assembly",
+        caption: "Exploded CAD render showing the three chassis tiers, motor brackets, 6V DC motors, lock-nut shafts, spacers, Mecanum wheels, and arm."
+      },
+      {
+        src: "assets/images/rc-car/Screenshot%202026-12-24%20212539.png",
+        alt: "Assembled 3D-printed RC car prototype with robotic arm and LiPo battery",
+        caption: "Fully assembled PLA prototype with fuzzy-skin Mecanum rollers, 3S 5200 mAh LiPo battery, and mounted robotic arm."
+      },
+      {
+        src: "assets/images/rc-car/Screenshot%202026-12-24%20212505.png",
+        alt: "Bench test of Maker ESP32 board and power delivery wiring on chassis",
+        caption: "Bench testing the Maker ESP32 board, power delivery board, and motor wiring prior to installing wheels and the arm."
+      },
+      {
+        src: "assets/images/rc-car/Screenshot%202026-12-24%20212609.png",
+        alt: "Android Bluetooth controller app interface for MAKER-ESP32 Mecanum",
+        caption: "Custom Android controller app (MAKER-ESP32 Mecanum): ultrasonic 3 in auto-stop, TCS34725 color sensor, arm servo limits, throttle, and PS4 controller mapping."
       }
     ],
     sections: [
       {
         heading: "Overview",
         paragraphs: [
-          "Designing a customizable remote-controlled car at NJIT to encourage kids to tinker and gain hands-on engineering skills."
+          "Modular, fully 3D-printed STEM RC car built for NJIT’s Fundamentals of Engineering Design (FED 101-H05). Triple dovetail rails on the top chassis let students slide and swap custom attachments—from simple phone mounts to an articulated robotic arm—using the same base kit."
         ]
       },
       {
-        heading: "Design & Controls",
+        heading: "Design, Fabrication & Controls",
         bullets: [
-          "Fully 3D-printed design modeled in SolidWorks incorporating Mecanum wheels and an articulated robotic arm.",
-          "Customizable add-on system built around a triple dovetail rail design, including the robotic arm attachment.",
-          "Working with ESP32 and Google Antigravity to develop sensor, motor, and accessory control."
+          "Designed the rigid motor bracket (replacing separate lower spacers), upper dovetail chassis layer, modified arm base, and motor shaft collars in SolidWorks.",
+          "3D printed in PLA (10% infill) at the NJIT Makerspace; added fuzzy skin on the Mecanum rollers to improve traction.",
+          "Wired and built the Maker ESP32 firmware and Android Bluetooth app (with Google Antigravity) supporting drive/pivot, PS4 DualShock 4 input, 6V PWM safety limit, 3 in ultrasonic auto-stop, TCS34725 color readings, and arm servo limits."
         ]
       },
       {
-        heading: "3D Model Note (V1 Revision)",
-        paragraphs: [
-          "The interactive Assembled and Exploded 3D models attached here show an earlier V1 revision featuring a three-tier chassis, 4× 6V gearbox DC motors, MG996R and 9g servos, Arduino, HC-SR04 ultrasonic sensor, and color sensor."
+        heading: "Testing Results & Next Steps",
+        bullets: [
+          "Met targets for weight (1.6 kg vs 2 kg), footprint (236 × 122 × 127 mm), run time (40 min vs 30 min), 360° pivot, ultrasonic range (12 ft), color accuracy (80%), and modular dovetails.",
+          "Current limitations: PLA rollers lacked traction for full strafing and 6V motors limited payload to ~2 oz. Next iteration targets higher-torque motors, a lighter battery, wire-management channels, and TPU-exterior rollers."
         ]
       }
     ],
-    links: []
+    links: [
+      { label: "Assembly Drawing (PDF)", href: "assets/docs/rc-car/Full%20Asssembly.pdf", primary: true },
+      { label: "Final Project Report (PDF)", href: "assets/docs/rc-car/Fundamentals%20of%20Engineering%20Final%20Project%20Report%20(Tadashi%20LLC.)-1.pdf" }
+    ]
   }
 ];
 
