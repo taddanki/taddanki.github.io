@@ -415,34 +415,6 @@ h4 {
   font-weight: 600;
 }
 
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.filter-btn {
-  padding: 7px 14px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  background: var(--surface);
-  color: var(--ink-secondary);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  transition: all 0.15s ease;
-}
-
-.filter-btn:hover {
-  border-color: var(--border-strong);
-  color: var(--ink);
-}
-
-.filter-btn.active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
-}
-
 /* ==========================================================================
    Project Grid & Cards
    ========================================================================== */
@@ -496,21 +468,10 @@ h4 {
   left: 12px;
   right: 12px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px;
   pointer-events: none;
-}
-
-.badge-index {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  padding: 4px 8px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  border: 1px solid var(--border);
-  color: var(--ink-secondary);
 }
 
 .badge-3d {
@@ -918,6 +879,35 @@ body.modal-open {
 }
 
 /* 3D Viewer */
+.model-variant-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.variant-btn {
+  padding: 6px 13px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+
+.variant-btn:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.variant-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
 .viewer-stage {
   position: relative;
   aspect-ratio: 16 / 10;

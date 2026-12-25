@@ -61,34 +61,44 @@ window.PORTFOLIO_CONFIG = {
    images into assets/images/, and (optionally) drop a .glb file into
    assets/models/ and set `modelUrl`.
 
-   3D Model Options (pick one per project, or leave both empty):
-   - modelUrl: "assets/models/your-part.glb"   (recommended self-hosted GLB)
+   3D Model Options (pick one per project, or leave empty):
+   - models: [{ label: "Assembled", url: "assets/models/a.glb", poster: "...", note: "..." }, ...]
+     (renders a toggle bar to switch between multiple 3D views of the same project)
+   - modelUrl: "assets/models/your-part.glb"   (single self-hosted GLB)
    - embedUrl: "https://..."                   (Fusion Share / Sketchfab iframe)
    ========================================================================== */
 
 window.PORTFOLIO_PROJECTS = [
   {
-    id: "exploded-rc-car",
-    code: "PRJ-01",
+    id: "rc-car",
     title: "Mecanum RC Car with Robotic Arm",
-    subtitle: "Exploded SolidWorks assembly with 4-wheel omnidirectional drive, Arduino electronics, sensors, and an articulated gripper arm.",
-    category: "Assemblies",
+    subtitle: "SolidWorks assembly with 4-wheel omnidirectional drive, Arduino electronics, sensors, and an articulated gripper arm.",
     year: "2026",
     coverImage: "assets/images/project-rc-car.svg",
     coverAlt: "Exploded isometric schematic of a Mecanum RC car with a mounted robotic arm",
     summary:
-      "Multi-deck rover featuring four Mecanum wheels, 6V gearbox DC motors, ultrasonic and color sensors, and a multi-servo robotic arm. Includes the interactive 3D exploded view.",
-    tags: ["SolidWorks", "Robotics", "Exploded 3D"],
+      "Multi-deck rover featuring four Mecanum wheels, 6V gearbox DC motors, ultrasonic and color sensors, and a multi-servo robotic arm. Switch between Assembled and Exploded 3D views.",
+    tags: ["SolidWorks", "Robotics", "3D CAD"],
     specs: [
       { label: "Software", value: "SolidWorks / Visualize" },
       { label: "Drive System", value: "4× Mecanum + 6V DC Motors" },
       { label: "Manipulator", value: "Arm + Gripper (MG996R & 9g)" },
       { label: "Electronics", value: "Arduino · HC-SR04 · Color Sensor" }
     ],
-    modelUrl: "assets/models/exploded_RC_CAR_V1.glb",
-    modelPoster: "assets/images/project-rc-car.svg",
-    modelNote:
-      "Exploded assembly exported from SolidWorks Visualize (assets/models/exploded_RC_CAR_V1.glb, 33.95 MB, ~612k triangles — may take a few seconds to load). Note: local .glb files require GitHub Pages or a local HTTP server.",
+    models: [
+      {
+        label: "Assembled",
+        url: "assets/models/RC_Car_V1.glb",
+        poster: "assets/images/project-rc-car.svg",
+        note: "Assembled view exported from SolidWorks with Draco compression (2.24 MB). Drag to orbit, scroll to zoom."
+      },
+      {
+        label: "Exploded",
+        url: "assets/models/exploded_RC_CAR_V1.glb",
+        poster: "assets/images/project-rc-car.svg",
+        note: "Exploded view exported from SolidWorks Visualize (33.95 MB, uncompressed — may take a few seconds to load)."
+      }
+    ],
     gallery: [
       {
         src: "assets/images/project-rc-car.svg",
@@ -100,7 +110,7 @@ window.PORTFOLIO_PROJECTS = [
       {
         heading: "Overview",
         paragraphs: [
-          "Full exploded CAD assembly of a Mecanum-drive RC car topped with an articulated robotic arm and gripper. Switch to the Interactive 3D tab to orbit and zoom through every layer of the design."
+          "Full CAD assembly of a Mecanum-drive RC car topped with an articulated robotic arm and gripper. Open the Interactive 3D tab to switch between the Assembled and Exploded views directly in your browser."
         ]
       },
       {
@@ -117,10 +127,8 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "topology-bracket",
-    code: "PRJ-02",
     title: "Lightweight Sensor Bracket",
     subtitle: "Parametric structural bracket optimized for FDM prototyping.",
-    category: "CAD & Mechanical",
     year: "2026",
     coverImage: "assets/images/project-bracket.svg",
     coverAlt: "Orthographic drafting placeholder of a structural bracket",
@@ -160,10 +168,8 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "instrument-enclosure",
-    code: "PRJ-03",
     title: "Modular Electronics Enclosure",
     subtitle: "Two-piece snap-fit housing designed for rapid assembly and serviceability.",
-    category: "Prototypes",
     year: "2025",
     coverImage: "assets/images/project-enclosure.svg",
     coverAlt: "CAD wireframe placeholder of a modular electronics enclosure",
@@ -199,10 +205,8 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "articulated-arm",
-    code: "PRJ-04",
     title: "Articulated Camera / Tool Arm",
     subtitle: "Multi-link adjustable assembly with friction joints and internal routing.",
-    category: "Assemblies",
     year: "2025",
     coverImage: "assets/images/project-arm.svg",
     coverAlt: "Schematic wireframe placeholder of an articulated mechanical arm",

@@ -5,9 +5,9 @@
   const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
 
   // State
-  let activeCategory = "All";
   let activeProject = null;
   let activeImageIndex = 0;
+  let activeModelIndex = 0;
   let lastFocusedElement = null;
 
   // DOM helpers
@@ -20,8 +20,25 @@
     return el;
   }
 
+  function getModels(project) {
+    if (Array.isArray(project.models) && project.models.length > 0) {
+      return project.models.filter((m) => m && m.url && m.url.trim());
+    }
+    if (project.modelUrl && project.modelUrl.trim()) {
+      return [
+        {
+          label: "3D View",
+          url: project.modelUrl.trim(),
+          poster: project.modelPoster || "",
+          note: project.modelNote || ""
+        }
+      ];
+    }
+    return [];
+  }
+
   function has3D(project) {
-    return Boolean((project.modelUrl && project.modelUrl.trim()) || (project.embedUrl && project.embedUrl.trim()));
+    return getModels(project).length > 0 || Boolean(project.embedUrl && project.embedUrl.trim());
   }
 
   // Theme Toggle
@@ -97,49 +114,19 @@
     });
   }
 
-  // Filter buttons
-  function renderFilters() {
-    const categories = ["All"];
-    projects.forEach((p) => {
-      if (p.category && !categories.includes(p.category)) {
-        categories.push(p.category);
-      }
-    });
-
-    const bar = $("filterBar");
-    bar.innerHTML = "";
-    categories.forEach((cat) => {
-      const btn = createEl("button", "filter-btn" + (cat === activeCategory ? " active" : ""), cat);
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(cat === activeCategory));
-      btn.addEventListener("click", () => {
-        activeCategory = cat;
-        renderFilters();
-        renderProjects();
-      });
-      bar.appendChild(btn);
-    });
-  }
-
   // Project cards
   function renderProjects() {
     const grid = $("projectGrid");
     const empty = $("emptyState");
     grid.innerHTML = "";
 
-    const filtered =
-      activeCategory === "All"
-        ? projects
-        : projects.filter((p) => p.category === activeCategory);
-
-    if (!filtered.length) {
+    if (!projects.length) {
       empty.classList.remove("hidden");
       return;
     }
     empty.classList.add("hidden");
 
-    filtered.forEach((project, idx) => {
+    projects.forEach((project) => {
       const card = createEl("button", "project-card");
       card.type = "button";
       card.addEventListener("click", () => openModal(project, card));
@@ -152,24 +139,24 @@
       img.loading = "lazy";
       media.appendChild(img);
 
-      // Badges overlay
-      const badges = createEl("div", "card-badges");
-      badges.appendChild(createEl("span", "badge-index", project.code || `PRJ-${String(idx + 1).padStart(2, "0")}`));
+      // 3D badge overlay
       if (has3D(project)) {
+        const badges = createEl("div", "card-badges");
         const b3d = createEl("span", "badge-3d");
         b3d.innerHTML =
           '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>3D</span>';
         badges.appendChild(b3d);
+        media.appendChild(badges);
       }
-      media.appendChild(badges);
       card.appendChild(media);
 
       // Body
       const body = createEl("div", "card-body");
-      const meta = createEl("div", "card-meta mono");
-      meta.appendChild(createEl("span", "", project.category || "Project"));
-      meta.appendChild(createEl("span", "", project.year || ""));
-      body.appendChild(meta);
+      if (project.year) {
+        const meta = createEl("div", "card-meta mono");
+        meta.appendChild(createEl("span", "", project.year));
+        body.appendChild(meta);
+      }
 
       body.appendChild(createEl("h3", "card-title", project.title));
       if (project.summary) {
@@ -255,33 +242,68 @@
     renderGallery();
   }
 
+  // 3D Viewer variant switcher (e.g., Assembled / Exploded)
+  function renderModelVariants(project) {
+    const bar = $("modelVariantBar");
+    const models = getModels(project);
+    bar.innerHTML = "";
+
+    if (models.length <= 1) {
+      bar.classList.add("hidden");
+      return;
+    }
+
+    bar.classList.remove("hidden");
+    models.forEach((m, index) => {
+      const btn = createEl("button", "variant-btn" + (index === activeModelIndex ? " active" : ""), m.label || `View ${index + 1}`);
+      btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(index === activeModelIndex));
+      btn.addEventListener("click", () => {
+        if (index === activeModelIndex) return;
+        activeModelIndex = index;
+        renderModelVariants(project);
+        mountViewer(project);
+      });
+      bar.appendChild(btn);
+    });
+  }
+
   // 3D Viewer mounting (lazy: only loads when user clicks the 3D tab)
   function mountViewer(project) {
     const stage = $("viewerStage");
     const toolbar = $("viewerToolbar");
     const note = $("viewerNote");
     stage.innerHTML = "";
-    note.textContent = project.modelNote || "";
 
-    const modelUrl = (project.modelUrl || "").trim();
+    const models = getModels(project);
+    const activeModel = models[activeModelIndex] || models[0] || null;
+    const modelUrl = activeModel ? activeModel.url.trim() : "";
     const embedUrl = (project.embedUrl || "").trim();
+
+    renderModelVariants(project);
+    note.textContent = (activeModel && activeModel.note) || project.modelNote || "";
 
     if (modelUrl) {
       toolbar.classList.remove("hidden");
+      const autoBtn = $("btnAutoRotate");
+      const shouldRotate = autoBtn.getAttribute("aria-pressed") !== "false";
+
       const viewer = document.createElement("model-viewer");
       viewer.id = "activeModelViewer";
       viewer.setAttribute("src", modelUrl);
-      viewer.setAttribute("alt", `Interactive 3D model of ${project.title}`);
+      viewer.setAttribute("alt", `Interactive 3D model of ${project.title}${activeModel.label ? ` (${activeModel.label})` : ""}`);
       viewer.setAttribute("camera-controls", "");
-      viewer.setAttribute("auto-rotate", "");
+      if (shouldRotate) viewer.setAttribute("auto-rotate", "");
       viewer.setAttribute("shadow-intensity", "1");
       viewer.setAttribute("environment-image", "neutral");
       viewer.setAttribute("exposure", "1.05");
       viewer.setAttribute("interaction-prompt", "auto");
       viewer.setAttribute("ar", "");
       viewer.setAttribute("touch-action", "pan-y");
-      if (project.modelPoster) {
-        viewer.setAttribute("poster", project.modelPoster);
+      const poster = (activeModel && activeModel.poster) || project.modelPoster;
+      if (poster) {
+        viewer.setAttribute("poster", poster);
       }
 
       // Progress indicator
@@ -332,11 +354,6 @@
       });
 
       stage.appendChild(viewer);
-
-      // Reset auto-rotate button state
-      const autoBtn = $("btnAutoRotate");
-      autoBtn.setAttribute("aria-pressed", "true");
-      autoBtn.textContent = "Auto-rotate: On";
     } else if (embedUrl) {
       toolbar.classList.add("hidden");
       const iframe = document.createElement("iframe");
@@ -354,7 +371,7 @@
         createEl(
           "p",
           "",
-          "Export a .glb file from Autodesk Fusion or SolidWorks, save it in assets/models/, and set modelUrl in data/projects.js."
+          "Export a .glb file from Autodesk Fusion or SolidWorks, save it in assets/models/, and set modelUrl or models in data/projects.js."
         )
       );
       stage.appendChild(fb);
@@ -379,10 +396,9 @@
   function openModal(project, triggerEl) {
     activeProject = project;
     activeImageIndex = 0;
+    activeModelIndex = 0;
     lastFocusedElement = triggerEl || document.activeElement;
 
-    $("modalIndex").textContent = project.code || "PROJECT";
-    $("modalCategory").textContent = project.category || "";
     $("modalYear").textContent = project.year || "";
     $("modalTitle").textContent = project.title || "";
     $("modalSubtitle").textContent = project.subtitle || "";
@@ -432,6 +448,11 @@
 
     // Reset 3D stage and show/hide 3D tab
     $("viewerStage").innerHTML = "";
+    $("modelVariantBar").innerHTML = "";
+    $("modelVariantBar").classList.add("hidden");
+    const autoBtn = $("btnAutoRotate");
+    autoBtn.setAttribute("aria-pressed", "true");
+    autoBtn.textContent = "Auto-rotate: On";
     const show3DTab = has3D(project);
     $("mediaTabs").classList.toggle("hidden", !show3DTab);
 
@@ -515,7 +536,6 @@
   // Initialize
   initTheme();
   renderProfile();
-  renderFilters();
   renderProjects();
   initModal();
 })();
